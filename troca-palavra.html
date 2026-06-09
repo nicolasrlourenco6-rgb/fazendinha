@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Troca Palavra | FarmPlay</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --soil:#7c4b1e;
+ --soil-dark:#4f2e0d;
+ --soil-light:#c47d3e;
+ --straw:#f5e08a;
+ --straw-light:#fdf3c0;
+ --cream:#fffdf0;
+ --green:#3a7a1e;
+ --green-light:#5ca832;
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:var(--green);
+ font-family:'DM Sans',sans-serif;
+ padding:20px;
+}
+
+.container{
+ background:rgba(255,253,240,.96);
+ width:min(650px,100%);
+ padding:2rem;
+ border-radius:24px;
+ border:4px solid var(--soil-light);
+ text-align:center;
+}
+
+h1{
+ font-family:'Fredoka',cursive;
+ color:var(--soil-dark);
+ margin-bottom:20px;
+}
+
+.frase{
+ background:var(--straw-light);
+ padding:12px;
+ margin:10px 0;
+ border-radius:12px;
+}
+
+strong{
+ color:var(--green);
+}
+
+input{
+ width:100%;
+ padding:12px;
+ border-radius:12px;
+ border:2px solid var(--soil-light);
+ margin:15px 0;
+}
+
+button,.botao{
+ display:inline-block;
+ text-decoration:none;
+ background:var(--green-light);
+ color:#fff;
+ border:none;
+ padding:12px 20px;
+ border-radius:12px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.back-nav{
+ display:inline-block;
+ margin-bottom:20px;
+ text-decoration:none;
+ background:var(--soil);
+ color:#fff;
+ padding:10px 16px;
+ border-radius:12px;
+ font-weight:bold;
+ transition:.2s;
+}
+
+.back-nav:hover{
+ background:var(--soil-dark);
+ transform:translateY(-2px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="index.html" class="back-nav">
+ ← Voltar ao hub
+</a>
+
+<h1>🚜 Troca Palavra FarmPlay</h1>
+
+<p class="frase">O fazendeiro colheu <strong>milho</strong></p>
+<p class="frase">A galinha botou um <strong>ovo</strong></p>
+<p class="frase">O trator arou a <strong>terra</strong></p>
+<p class="frase">A vaca produziu <strong>leite</strong></p>
+
+<input type="text" id="palavra" placeholder="Digite uma nova palavra">
+
+<button onclick="trocar()">Trocar Palavra</button>
+
+<script>
+function trocar(){
+  const palavra = document.getElementById('palavra').value;
+
+  document.querySelectorAll('strong').forEach(el=>{
+    el.textContent = palavra;
+  });
+}
+</script>
+
+</div>
+</body>
+</html>

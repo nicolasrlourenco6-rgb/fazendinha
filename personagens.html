@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Personagens | FarmPlay</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --green:#5fae3e;
+    --green-dark:#3d7b22;
+    --cream:#fff8e8;
+    --soil:#8b5a2b;
+    --soil-dark:#5a3715;
+    --yellow:#ffd65a;
+    --card:#fffdf5;
+    --text:#3f2b14;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)),
+    linear-gradient(180deg,#8fe06b,#58a835);
+
+    font-family:'DM Sans',sans-serif;
+    padding:30px;
+    color:var(--text);
+}
+
+.container{
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-bottom:25px;
+    background:var(--soil);
+    color:white;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:14px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.back-btn:hover{
+    background:var(--soil-dark);
+    transform:translateY(-2px);
+}
+
+header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+header h1{
+    font-family:'Fredoka',sans-serif;
+    font-size:3rem;
+    color:white;
+    text-shadow:3px 3px 0 rgba(0,0,0,.2);
+}
+
+header p{
+    color:#f5ffe8;
+    margin-top:10px;
+    font-size:1.1rem;
+}
+
+.characters{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:var(--card);
+    border-radius:28px;
+    padding:25px;
+    border:4px solid #ead9b4;
+    transition:.25s;
+    box-shadow:0 15px 25px rgba(0,0,0,.15);
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-8px) rotate(-1deg);
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:10px;
+    background:var(--green);
+}
+
+.avatar{
+    font-size:5rem;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.card h2{
+    text-align:center;
+    font-family:'Fredoka',sans-serif;
+    margin-bottom:15px;
+    color:var(--soil-dark);
+}
+
+.role{
+    text-align:center;
+    background:var(--yellow);
+    padding:8px;
+    border-radius:999px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.card p{
+    line-height:1.6;
+    text-align:center;
+}
+
+.skills{
+    margin-top:20px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+}
+
+.skill{
+    background:#e9f7dd;
+    color:var(--green-dark);
+    padding:7px 12px;
+    border-radius:999px;
+    font-size:.9rem;
+    font-weight:700;
+}
+
+footer{
+    text-align:center;
+    margin-top:50px;
+    color:white;
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="index.html" class="back-btn">
+← Voltar ao Hub
+</a>
+
+<header>
+
+<h1>🚜 Personagens FarmPlay</h1>
+
+<p>
+Conheça os personagens oficiais da fazenda mais caótica da internet.
+</p>
+
+</header>
+
+<section class="characters">
+
+<div class="card">
+
+<div class="avatar">👨‍🌾</div>
+
+<h2>Fazendeiro</h2>
+
+<div class="role">
+Líder da Fazenda
+</div>
+
+<p>
+O Fazendeiro cuida de toda a fazenda e tenta manter a ordem...
+mas normalmente acaba entrando nas competições também.
+</p>
+
+<div class="skills">
+<span class="skill">Plantação</span>
+<span class="skill">Estratégia</span>
+<span class="skill">Liderança</span>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="avatar">👩‍🌾</div>
+
+<h2>Fazendeira</h2>
+
+<div class="role">
+Rainha Rural
+</div>
+
+<p>
+A Fazendeira é inteligente, organizada e praticamente a única
+que consegue controlar a bagunça do FarmPlay.
+</p>
+
+<div class="skills">
+<span class="skill">Organização</span>
+<span class="skill">Velocidade</span>
+<span class="skill">Colheita</span>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="avatar">🐮</div>
+
+<h2>Vaquinha</h2>
+
+<div class="role">
+Campeã do Jogo da Velha
+</div>
+
+<p>
+A Vaquinha leva qualquer partida extremamente a sério.
+Ela pode parecer fofinha... mas joga pra vencer.
+</p>
+
+<div class="skills">
+<span class="skill">Competitiva</span>
+<span class="skill">Reflexos</span>
+<span class="skill">Muuu Power</span>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="avatar">🐔</div>
+
+<h2>Galinha</h2>
+
+<div class="role">
+Especialista em Confusão
+</div>
+
+<p>
+A Galinha está sempre correndo pela fazenda e criando caos
+por absolutamente nenhum motivo aparente.
+</p>
+
+<div class="skills">
+<span class="skill">Agilidade</span>
+<span class="skill">Caos</span>
+<span class="skill">Energia</span>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="avatar">🐷</div>
+
+<h2>Porquinho</h2>
+
+<div class="role">
+Mestre dos Snacks
+</div>
+
+<p>
+O Porquinho passa metade do dia dormindo e a outra metade
+procurando comida escondida pela fazenda.
+</p>
+
+<div class="skills">
+<span class="skill">Comilão</span>
+<span class="skill">Descanso</span>
+<span class="skill">Fofura</span>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+🌾 FarmPlay Universe © 2026
+</footer>
+
+</div>
+
+</body>
+</html>

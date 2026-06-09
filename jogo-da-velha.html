@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jogo da Velha FarmPlay</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --green:#5fae3e;
+    --green-dark:#3c7a21;
+    --cream:#fff8e8;
+    --soil:#8b5a2b;
+    --soil-dark:#5b3715;
+    --yellow:#ffd65a;
+    --text-dark:#3f2b14;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(180deg,#8fd96b,#5fae3e);
+    font-family:'DM Sans',sans-serif;
+}
+
+.game-container{
+    width:100%;
+    max-width:700px;
+    background:rgba(255,248,232,.96);
+    border:4px solid var(--soil);
+    border-radius:28px;
+    padding:2rem;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.back-nav{
+    display:inline-block;
+    margin-bottom:20px;
+    text-decoration:none;
+    background:var(--soil);
+    color:#fff;
+    padding:10px 16px;
+    border-radius:12px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.back-nav:hover{
+    background:var(--soil-dark);
+    transform:translateY(-2px);
+}
+
+h1{
+    text-align:center;
+    font-family:'Fredoka',sans-serif;
+    color:var(--soil-dark);
+    margin-bottom:1.5rem;
+    font-size:2.2rem;
+}
+
+.players-bar{
+    display:flex;
+    gap:1rem;
+    margin-bottom:1rem;
+}
+
+.player-slot{
+    flex:1;
+    background:#efe2c1;
+    border-radius:18px;
+    padding:1rem;
+    text-align:center;
+    transition:.2s;
+}
+
+.player-slot.active{
+    background:var(--green);
+    color:white;
+    transform:scale(1.03);
+}
+
+.avatar{
+    font-size:2rem;
+}
+
+.name{
+    font-weight:700;
+    margin-top:.3rem;
+}
+
+.score{
+    margin-top:.3rem;
+    font-size:.9rem;
+}
+
+.mode-select{
+    display:flex;
+    gap:10px;
+    margin-bottom:1.2rem;
+}
+
+.mode-btn{
+    flex:1;
+    border:none;
+    padding:.8rem;
+    border-radius:100px;
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    cursor:pointer;
+    background:#e7dcc0;
+    color:var(--text-dark);
+    transition:.2s;
+    box-shadow:0 4px 0 rgba(0,0,0,0.15);
+}
+
+.mode-btn.active{
+    background:var(--green);
+    color:#fff;
+}
+
+.turn-pill{
+    text-align:center;
+    background:var(--yellow);
+    padding:.8rem;
+    border-radius:999px;
+    font-weight:700;
+    margin-bottom:1.5rem;
+    color:var(--soil-dark);
+}
+
+.turn-pill.result{
+    background:var(--green-dark);
+    color:white;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:1.5rem;
+}
+
+.cell{
+    aspect-ratio:1;
+    background:#fff;
+    border-radius:22px;
+    border:4px solid #e9dcb9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    transition:.2s;
+    font-size:3rem;
+}
+
+.cell:hover{
+    transform:translateY(-3px);
+}
+
+.cell.taken{
+    cursor:default;
+}
+
+.cell.winner{
+    background:#b8ff98;
+    border-color:var(--green-dark);
+}
+
+.controls{
+    display:flex;
+    gap:1rem;
+}
+
+.btn{
+    flex:1;
+    border:none;
+    padding:1rem;
+    border-radius:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+    font-size:1rem;
+}
+
+.btn-reset{
+    background:var(--soil);
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.scoreboard{
+    margin-top:1.5rem;
+    background:#efe2c1;
+    border-radius:18px;
+    padding:1rem;
+}
+
+.scoreboard h3{
+    text-align:center;
+    margin-bottom:.7rem;
+    color:var(--soil-dark);
+    font-family:'Fredoka',sans-serif;
+}
+
+.score-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1rem;
+    text-align:center;
+}
+
+.score-card{
+    background:white;
+    border-radius:14px;
+    padding:.8rem;
+}
+
+.score-value{
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--green-dark);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game-container">
+
+<a href="index.html" class="back-nav">
+← Voltar ao Hub
+</a>
+
+<h1>🚜 Jogo da Velha FarmPlay</h1>
+
+<div class="players-bar">
+
+<div class="player-slot active" id="slotX">
+<div class="avatar">🐮</div>
+<div class="name">VACA</div>
+<div class="score">Vitórias: <span id="scoreX">0</span></div>
+</div>
+
+<div class="player-slot" id="slotO">
+<div class="avatar">🌽</div>
+<div class="name">MILHO</div>
+<div class="score">Vitórias: <span id="scoreO">0</span></div>
+</div>
+
+</div>
+
+<div class="mode-select">
+<button class="mode-btn active" id="pvpBtn">
+👨‍🌾 2 Jogadores
+</button>
+
+<button class="mode-btn" id="botBtn">
+🤖 Contra Máquina
+</button>
+</div>
+
+<div class="turn-pill" id="turnPill">
+🐮 Vez da VACA
+</div>
+
+<div class="board" id="board"></div>
+
+<div class="controls">
+<button class="btn btn-reset" id="resetBtn">
+🔄 Reiniciar
+</button>
+</div>
+
+<div class="scoreboard">
+
+<h3>🏆 Placar Geral</h3>
+
+<div class="score-grid">
+
+<div class="score-card">
+<div>🐮</div>
+<div class="score-value" id="totalX">0</div>
+</div>
+
+<div class="score-card">
+<div>🤝</div>
+<div class="score-value" id="totalDraw">0</div>
+</div>
+
+<div class="score-card">
+<div>🌽</div>
+<div class="score-value" id="totalO">0</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+
+const WINS = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+];
+
+let cells = Array(9).fill(null);
+let currentPlayer = 'X';
+let gameActive = true;
+let vsBot = false;
+
+let scores = {
+    X:0,
+    O:0,
+    draw:0
+};
+
+const boardEl = document.getElementById('board');
+const turnPill = document.getElementById('turnPill');
+
+const slotX = document.getElementById('slotX');
+const slotO = document.getElementById('slotO');
+
+const scoreXEl = document.getElementById('scoreX');
+const scoreOEl = document.getElementById('scoreO');
+
+const totalXEl = document.getElementById('totalX');
+const totalOEl = document.getElementById('totalO');
+const totalDraw = document.getElementById('totalDraw');
+
+const pvpBtn = document.getElementById('pvpBtn');
+const botBtn = document.getElementById('botBtn');
+
+pvpBtn.addEventListener('click',()=>{
+
+    vsBot = false;
+
+    pvpBtn.classList.add('active');
+    botBtn.classList.remove('active');
+
+    document.querySelector('#slotO .avatar').textContent = '🌽';
+    document.querySelector('#slotO .name').textContent = 'MILHO';
+
+    reset();
+
+});
+
+botBtn.addEventListener('click',()=>{
+
+    vsBot = true;
+
+    botBtn.classList.add('active');
+    pvpBtn.classList.remove('active');
+
+    document.querySelector('#slotO .avatar').textContent = '🤖';
+    document.querySelector('#slotO .name').textContent = 'MÁQUINA';
+
+    reset();
+
+});
+
+function buildBoard(){
+
+    boardEl.innerHTML = '';
+
+    cells.forEach((val,i)=>{
+
+        const cell = document.createElement('div');
+
+        cell.classList.add('cell');
+
+        if(val){
+
+            cell.classList.add('taken');
+
+            if(val === 'X'){
+                cell.textContent = '🐮';
+            }else{
+                cell.textContent = vsBot ? '🤖' : '🌽';
+            }
+        }
+
+        cell.addEventListener('click',()=>handleMove(i));
+
+        boardEl.appendChild(cell);
+
+    });
+
+}
+
+function handleMove(i){
+
+    if(!gameActive || cells[i]) return;
+
+    cells[i] = currentPlayer;
+
+    buildBoard();
+
+    if(checkGameEnd()) return;
+
+    currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+
+    updateTurnUI();
+
+    if(vsBot && currentPlayer === 'O'){
+
+        setTimeout(()=>{
+
+            botMove();
+
+        },500);
+    }
+
+}
+
+function botMove(){
+
+    if(!gameActive) return;
+
+    let empty = cells
+        .map((v,i)=> v === null ? i : null)
+        .filter(v=>v !== null);
+
+    let randomIndex =
+        empty[Math.floor(Math.random()*empty.length)];
+
+    cells[randomIndex] = 'O';
+
+    buildBoard();
+
+    if(checkGameEnd()) return;
+
+    currentPlayer = 'X';
+
+    updateTurnUI();
+
+}
+
+function checkGameEnd(){
+
+    const winLine = getWinLine();
+
+    if(winLine){
+
+        winLine.forEach(idx=>{
+
+            boardEl.children[idx]
+                .classList.add('winner');
+
+        });
+
+        let text = '';
+
+        if(currentPlayer === 'X'){
+            text = '🐮 VACA venceu!';
+        }else{
+            text = vsBot
+                ? '🤖 Máquina venceu!'
+                : '🌽 MILHO venceu!';
+        }
+
+        turnPill.textContent = text;
+
+        turnPill.classList.add('result');
+
+        scores[currentPlayer]++;
+
+        updateScores();
+
+        gameActive = false;
+
+        return true;
+    }
+
+    if(cells.every(c=>c)){
+
+        turnPill.textContent =
+            '🤝 Empate na fazenda!';
+
+        turnPill.classList.add('result');
+
+        scores.draw++;
+
+        updateScores();
+
+        gameActive = false;
+
+        return true;
+    }
+
+    return false;
+
+}
+
+function getWinLine(){
+
+    for(const line of WINS){
+
+        if(line.every(i=>cells[i] === currentPlayer)){
+
+            return line;
+
+        }
+    }
+
+    return null;
+
+}
+
+function updateTurnUI(){
+
+    turnPill.classList.remove('result');
+
+    if(currentPlayer === 'X'){
+
+        turnPill.textContent =
+            '🐮 Vez da VACA';
+
+    }else{
+
+        turnPill.textContent = vsBot
+            ? '🤖 Vez da Máquina'
+            : '🌽 Vez do MILHO';
+
+    }
+
+    slotX.classList.toggle(
+        'active',
+        currentPlayer === 'X'
+    );
+
+    slotO.classList.toggle(
+        'active',
+        currentPlayer === 'O'
+    );
+
+}
+
+function updateScores(){
+
+    scoreXEl.textContent = scores.X;
+    scoreOEl.textContent = scores.O;
+
+    totalXEl.textContent = scores.X;
+    totalOEl.textContent = scores.O;
+
+    totalDraw.textContent = scores.draw;
+
+}
+
+function reset(){
+
+    cells = Array(9).fill(null);
+
+    currentPlayer = 'X';
+
+    gameActive = true;
+
+    slotX.classList.add('active');
+    slotO.classList.remove('active');
+
+    turnPill.classList.remove('result');
+
+    turnPill.textContent =
+        '🐮 Vez da VACA';
+
+    buildBoard();
+
+}
+
+document
+    .getElementById('resetBtn')
+    .addEventListener('click',reset);
+
+buildBoard();
+
+</script>
+
+</body>
+</html>
